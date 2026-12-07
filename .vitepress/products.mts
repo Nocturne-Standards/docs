@@ -32,7 +32,8 @@ export type ProductMeta = {
   status: readonly StatusToken[]
   /** One plain sentence: what you can do today and what you cannot. */
   statusSentence: string
-  github?: string
+  /** Repository name under the GitHub org. Linked only when listed in `repos.mts`. */
+  repo?: string
 }
 
 /** Order here is the sidebar and hub order within each kind. */
@@ -45,7 +46,7 @@ export const PRODUCTS = [
     status: ['testnet', 'not audited'],
     statusSentence:
       'Vigil runs on Dusk testnet through its desktop app as a downloadable testnet binary.',
-    github: 'https://github.com/Nocturne-Standards/vigil',
+    repo: 'vigil',
   },
   {
     slug: 'wen',
@@ -64,7 +65,7 @@ export const PRODUCTS = [
     status: ['mock', 'not audited', 'docs incomplete'],
     statusSentence:
       'You can try a hosted mock or run one strategy tick locally, but nothing is submitted to a chain yet.',
-    github: 'https://github.com/aichbindas/ambit',
+    repo: 'ambit',
   },
   {
     slug: 'chit',
@@ -74,7 +75,7 @@ export const PRODUCTS = [
     status: ['testnet', 'not audited', 'docs incomplete'],
     statusSentence:
       'You can run Chit locally against Dusk testnet, and some deeper pages are still missing.',
-    github: 'https://github.com/aichbindas/chit',
+    repo: 'chit',
   },
   {
     slug: 'lien',
@@ -127,8 +128,8 @@ export const PRODUCTS = [
     kind: 'building-block',
     oneLiner: 'A per-deployment directory from a name to a contract id, with one guardian.',
     status: ['testnet', 'not audited'],
-    statusSentence:
-      'You deploy the directory yourself. The versions in the source tree are listed on this page.',
+    statusSentence: 'You deploy the directory yourself.',
+    repo: 'atlas',
   },
   {
     slug: 'knot',
@@ -138,7 +139,7 @@ export const PRODUCTS = [
     status: ['testnet', 'mock', 'not audited'],
     statusSentence:
       'Knot runs on Dusk testnet, and you can try the Lab in mock mode with no chain at [knot.nocturne-standards.org](https://knot.nocturne-standards.org).',
-    github: 'https://github.com/Nocturne-Standards/knot',
+    repo: 'knot',
   },
   {
     slug: 'latch',
@@ -156,7 +157,7 @@ export const PRODUCTS = [
     oneLiner: 'Holds and moves protocol-owned funds, named through an Atlas instance.',
     status: ['design-only', 'not audited', 'docs incomplete'],
     statusSentence: 'Nothing is deployed and there is nothing to try yet.',
-    github: 'https://github.com/aichbindas/treasury',
+    repo: 'treasury',
   },
 ] as const satisfies readonly ProductMeta[]
 

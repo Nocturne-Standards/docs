@@ -11,7 +11,8 @@
     "test:machine-surface": "node --test scripts/test-machine-surface.mjs",
     "check:skeleton": "node scripts/check-product-skeleton.mjs",
     "test:product-skeleton": "node --test scripts/test-product-skeleton.mjs",
-    "test": "npm run check:skeleton && npm run test:docs-surface && npm run test:machine-surface && npm run test:product-skeleton"
+    "test:public-tree": "node --test scripts/test-public-tree.mjs",
+    "test": "npm run check:skeleton && npm run test:docs-surface && npm run test:machine-surface && npm run test:product-skeleton && npm run test:public-tree"
   },
   "devDependencies": {
     "mermaid": "11.16.0",

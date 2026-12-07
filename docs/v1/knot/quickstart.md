@@ -10,7 +10,7 @@ There is also a hosted mock at [knot.nocturne-standards.org](https://knot.noctur
 
 - Git.
 - Rust 1.94 or newer. The workspace sets `rust-version = "1.94"`.
-- For the testnet part only: `rusk-wallet` on your path with a funded testnet wallet (writes pay gas), and a clone of [nocturne-deployments](https://github.com/Nocturne-Standards/nocturne-deployments) next to the Knot clone.
+- For the testnet part only: `rusk-wallet` on your path with a funded testnet wallet (writes pay gas), and a `testnet.json` pin file with the testnet contract ids.
 
 ## Part 1: run the Lab in mock mode
 
@@ -51,7 +51,7 @@ knot-tool account create --member alice --member bob --member carol --threshold 
 knot-tool account query <id>
 ```
 
-`account create` returns the id of your new group. Use that id, not a number you guessed: anyone can create a group at any time, so ids move. The commands find the contract ids in a `testnet.json` pin file. Put your clone of `nocturne-deployments` next to the Knot clone, or set `NOCTURNE_DEPLOYMENTS` to the path of a `testnet.json`.
+`account create` returns the id of your new group. Use that id, not a number you guessed: anyone can create a group at any time, so ids move. The commands find the contract ids in a `testnet.json` pin file. Set `NOCTURNE_DEPLOYMENTS` to the path of your `testnet.json`.
 
 To see a quorum check on chain:
 

@@ -2,9 +2,7 @@
 
 Atlas is a directory you deploy for one project. Other contracts keep its id and ask it, by name, which contract to call right now. One guardian account can move a name, hand the directory to a new guardian, or change how long that handoff waits.
 
-Another project deploys its own directory. Many of these lists exist on the chain at the same time. A contract follows only the directory whose id it was built with.
-
-**Status:** testnet · not audited. You deploy the directory yourself. The versions in the source tree are listed on this page.
+**Status:** testnet · not audited. You deploy the directory yourself.
 
 ```mermaid
 flowchart LR
@@ -13,38 +11,44 @@ flowchart LR
   Guardian -->|set_service| Atlas
 ```
 
-Your contract stores the directory's id and asks `resolve` for a name. The guardian is the only account that can point that name at a different contract. A later move of that name is picked up without deploying the caller again. Pointing the caller at a different directory means building it again and deploying that new build.
+## How it works
 
-## What you can do with it
+A name points at one contract. Anyone can read it with `resolve`. Only the guardian can point a name at a different contract. A consumer stores the directory id in its own build and calls `resolve` when it needs the current contract, so a later move of a name is picked up without redeploying the consumer.
 
-| You want to | Read |
-|---|---|
-| Deploy a directory and register one name | [Deploy](./deploy) |
-| Point one contract at a name, then replace that contract | [Integrate](./integrate) |
-| Use a key, a contract, or a warden as the guardian | [Guardian](./guardian) |
-| Run a directory on DuskEVM | [On DuskEVM](./evm) |
-| Look up a call, a limit, or a crate version | [Reference](./reference) |
+The guardian is either a key or a contract. Changing the guardian, or changing the wait before a change applies, goes through a timelock. The incoming guardian must also accept before it takes the slot. If a name change should wait too, install a warden contract as the guardian. [Knot's warden](/v1/knot/warden) is one.
 
-## Source
+Atlas has a native Dusk version and a DuskEVM version (`EvmAtlas`, with `EvmWarden`). They are separate deployments with separate ids, guardians and names.
 
-The repository is [Nocturne-Standards/atlas](https://github.com/Nocturne-Standards/atlas).
+## Rules in Atlas 1.0.0
 
-Depend on the published crates:
+- `init_guardian` only schedules the first guardian. That guardian must call `accept_guardian` before it holds the slot. Until someone accepts, the deploy owner can call `init_guardian` again.
+- A key guardian must pass `is_valid`.
+- `set_service` with the all-zero id removes the name, and `resolve` then returns `None`.
+- A name is 1 to 64 bytes, using only `a-z`, `0-9`, `.`, `_`, `:` and `-`. Upper case is refused.
+- A second `accept_guardian` panics.
 
-- [`nocturne-atlas-encoding`](https://crates.io/crates/nocturne-atlas-encoding) 0.5.0, the call and event bytes
-- [`nocturne-atlas-event-decoder`](https://crates.io/crates/nocturne-atlas-event-decoder) 0.3.1, the host decoder
+The EVM contracts follow the same rules in their source: `initGuardian` schedules and `acceptGuardian` takes the slot, a locator of `{0,0}` removes a name, and names use the same characters.
 
-`nocturne-atlas` 0.6.0 is the native directory. It is `atlas.wasm`, built from the repository with `make release-wasm`. It is not a crate to depend on. `nocturne-atlas-test-proxy` 0.3.0 is a test fixture and stays out of deployments.
+## Using it from your contract
 
-[Deployments](/v1/deployments/) explains the difference between the directory you deploy and a lab instance someone else is running.
+Put the directory id into your contract at build time. At runtime, call `resolve(name)` and use the contract it returns. If it returns `None`, abort. Do not fall back to an old id.
 
-## Versions in the source tree
+Before you pin an id, read `guardian`, `timelock_blocks` and `pending` on it, so you know who controls it and whether a handoff is already queued.
 
-| Package | Version | What it is |
-|---|---|---|
-| `nocturne-atlas` | 0.6.0 | `atlas.wasm`, the native directory. Not published to crates.io. |
-| `nocturne-atlas-encoding` | 0.5.0 | Call and event bytes. Published. `pending_cancelled` carries `execute_at`. |
-| `nocturne-atlas-event-decoder` | 0.3.1 | Host decoder. Published. Cancel records from before 0.6.0 still decode. |
-| `nocturne-atlas-test-proxy` | 0.3.0 | Test fixture. Not for deployment. |
+## Versions
 
-A git tag names one commit, and that commit carries these versions together with the `EvmAtlas` and `EvmWarden` sources. The native deploy artifact is the `atlas.wasm` hash printed by `make release-wasm`.
+These pages describe Atlas 1.0.0: `nocturne-atlas` 1.0.0 and the EVM contracts at 1.0.0. Atlas is per project: you deploy your own (see [Deploy and bootstrap](https://github.com/Nocturne-Standards/atlas/blob/main/docs/deploy.md)), or you use the id that the project you integrate with publishes.
+
+`nocturne-atlas-encoding` and `nocturne-atlas-event-decoder` are on crates.io.
+
+## Go deeper
+
+The repository docs keep the full call table, limits and version table:
+
+- [Deploy and bootstrap](https://github.com/Nocturne-Standards/atlas/blob/main/docs/deploy.md)
+- [Versions](https://github.com/Nocturne-Standards/atlas/blob/main/docs/versioning.md)
+- [Security model](https://github.com/Nocturne-Standards/atlas/blob/main/docs/security-model.md)
+- [For consumers](https://github.com/Nocturne-Standards/atlas/blob/main/docs/consumers.md)
+- [DuskEVM contracts](https://github.com/Nocturne-Standards/atlas/blob/main/evm/README.md)
+
+See also [Deployments](/v1/deployments/).

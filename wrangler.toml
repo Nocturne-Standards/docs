@@ -1,3 +1,5 @@
+# Cloudflare Pages builds this site from Git (project nocturne-docs-github),
+# from main of the public docs repository. There is no direct upload.
 name = "nocturne-docs"
 compatibility_date = "2026-07-27"
 pages_build_output_dir = ".vitepress/dist"

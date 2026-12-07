@@ -2,7 +2,7 @@
 
 Your contract needs to know "did enough members of this group sign this?" You ask the Knot registry, and it answers true or false. That is the whole interface for checking a quorum. A vault contract in the Nocturne apps uses exactly this to authorize its actions.
 
-**Status:** testnet only, not audited yet. Contract ids are on [Deployments](/v1/deployments/).
+**Status:** testnet only, not audited yet.
 
 `x.y.z` below is a placeholder until the crate is on crates.io. The Knot repo lists what still changes at publish time in `RELEASE-PENDING.md`.
 
@@ -29,7 +29,7 @@ knot-encoding = "x.y.z"
 knot-encoding = { version = "x.y.z", features = ["call-types"] }
 ```
 
-When the crates ship, the order is `knot-encoding` first, then `knot-registry` and `knot-proposals`, then the other libraries. `knot-warden` and `knot-warden-encoding` wait until Atlas is public.
+When the crates ship, the order is `knot-encoding` first, then `knot-registry` and `knot-proposals`, then the other libraries. `knot-warden` and `knot-warden-encoding` are not published yet. They take Atlas's types from the published `nocturne-atlas-encoding` 0.5 crate.
 
 The two types you need are:
 

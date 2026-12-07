@@ -6,7 +6,7 @@ You are about to call Knot from your own contract or tool. Call the API. The boo
 
 This table lists the methods that work on Dusk today.
 
-Live ids: [Deployments](/v1/deployments/). Versions and redeploys: [versioning.md](https://github.com/Nocturne-Standards/knot/blob/main/docs/versioning.md).
+Versions and redeploys: [versioning.md](https://github.com/Nocturne-Standards/knot/blob/main/docs/versioning.md).
 
 Deploy the book and the API, then the owner calls `init_data` with the book id. The same id may be retried. A different book panics. That call is the owner key itself: a contract inside the owner's transaction cannot make it.
 

@@ -1,6 +1,7 @@
-import { writeFileSync } from 'node:fs'
+import { readdirSync, writeFileSync } from 'node:fs'
 import type { Connect, Plugin } from 'vite'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import { versions } from './versions.mts'
@@ -13,6 +14,7 @@ import {
   isVisible,
 } from './published.mts'
 import { PRODUCTS } from './products.mts'
+import { publicRepoUrl } from './repos.mts'
 import { buildProductSidebar } from './sidebar.mts'
 import {
   filterSitemapPaths,
@@ -26,9 +28,9 @@ const ROOT_REDIRECT_HTML = `<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <title>Nocturne Standards Docs</title>
-  <link rel="canonical" href="/v1/vigil/">
-  <meta http-equiv="refresh" content="0; url=/v1/vigil/">
-  <script>location.replace('/v1/vigil/')</script>
+  <link rel="canonical" href="/v1/">
+  <meta http-equiv="refresh" content="0; url=/v1/">
+  <script>location.replace('/v1/')</script>
 </head>
 <body></body>
 </html>
@@ -39,7 +41,7 @@ function redirectRootToV1(): Plugin {
     const path = req.url?.split('?')[0]
     if (path === '/' || path === '/index.html') {
       res.statusCode = 302
-      res.setHeader('Location', '/v1/vigil/')
+      res.setHeader('Location', '/v1/')
       res.end()
       return
     }
@@ -55,6 +57,14 @@ function redirectRootToV1(): Plugin {
     },
   }
 }
+
+// Folders under docs/ that hold site pages. Every other folder is left out of
+// the build, so a folder added there stays unpublished without being listed.
+const SITE_DIRS = new Set(['v1', 'public'])
+const docsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs')
+const nonSiteDirs = readdirSync(docsDir, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !SITE_DIRS.has(entry.name))
+  .map((entry) => entry.name)
 
 const heldPairs: [string, string][] =
   DOCS_SURFACE === 'prod'
@@ -92,14 +102,13 @@ export default withMermaid(
       ...heldPairs.map(([slug, path]) => new RegExp(`^/v1/${slug}/${path}(?:[#/?]|$)`)),
     ],
     // Publish gate (see published.mts): unpublished product trees are not
-    // built at all, so they 404 instead of just being unlinked.
-    // superpowers/** and ops/** are internal working docs, never public
-    // VitePress pages, so they're excluded on both surfaces.
+    // built at all, so they 404 instead of just being unlinked. Only the
+    // SITE_DIRS folders hold pages; any other folder under docs/ is never
+    // built, on either surface, and is never named here.
     srcExclude: [
       ...ALL_PRODUCTS.filter((p) => !isVisible(p)).map((p) => `v1/${p}/**`),
       ...heldPairs.map(([slug, path]) => `v1/${slug}/${path}.md`),
-      'superpowers/**',
-      'ops/**',
+      ...nonSiteDirs.map((dir) => `${dir}/**`),
     ],
     vite: {
       // Bake surface into client bundles so theme components that import
@@ -157,8 +166,8 @@ export default withMermaid(
         alt: 'Nocturne Standards',
       },
       siteTitle: 'Docs',
-      // Opening the docs lands on Vigil, the first product. The v1 hub stays at /v1/.
-      logoLink: '/v1/vigil/',
+      // Hub overview lives on the logo + Docs title (no separate sidebar Overview)
+      logoLink: '/v1/',
       nav: [
         { text: 'Deployments', link: '/v1/deployments/' },
         { text: 'Home', link: 'https://nocturne-standards.org' },
@@ -213,7 +222,7 @@ export default withMermaid(
       writeFileSync(join(outDir, 'sitemap.xml'), renderSitemapXml(paths), 'utf8')
       const products = PRODUCTS.filter((p) =>
         (PUBLISHED_PRODUCTS as readonly string[]).includes(p.slug),
-      ).map((p) => ({ slug: p.slug, title: p.title, blurb: p.oneLiner, github: 'github' in p ? p.github : undefined }))
+      ).map((p) => ({ slug: p.slug, title: p.title, blurb: p.oneLiner, github: publicRepoUrl('repo' in p ? p.repo : undefined) }))
       writeFileSync(join(outDir, 'llms.txt'), renderLlmsTxt({ products }), 'utf8')
     },
   }),

@@ -39,8 +39,8 @@ The book checks `abi::caller()` against the contract Atlas resolves for
 | [`knot-warden-encoding`](https://github.com/Nocturne-Standards/knot/tree/main/crates/knot-warden-encoding) | Apache-2.0 | Warden arguments and events |
 | [`knot-collector`](https://github.com/Nocturne-Standards/knot/tree/main/crates/knot-collector) | AGPL-3.0-only | Optional mailbox for the proposal file |
 
-Warden's two crates are their own Cargo workspace, because they depend on a
-sibling Atlas checkout. Everything else is the root workspace. Keys stay in
+Warden's two crates are their own Cargo workspaces. Only the warden's host
+tests need an Atlas checkout next to Knot. Everything else is the root workspace. Keys stay in
 the Lab. The collector never sees them.
 
 | Piece | Holds keys? | Sends transactions? |

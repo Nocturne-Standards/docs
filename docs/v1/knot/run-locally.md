@@ -18,9 +18,8 @@ DEMO_MODE=mock cargo run -p knot-tool -- serve --bind 127.0.0.1:8877
 Lab port: **8877**, loopback only. `DEMO_MODE` must be `mock` (demo ledger) or
 `testnet` (live chain).
 
-A fresh clone builds without live contract pins. For testnet IDs, clone
-[nocturne-deployments](https://github.com/Nocturne-Standards/nocturne-deployments)
-next to this repo, or point `NOCTURNE_DEPLOYMENTS` at a `testnet.json` file.
+A fresh clone builds without live contract pins. For testnet IDs, point
+`NOCTURNE_DEPLOYMENTS` at a `testnet.json` file.
 
 ## Full setup
 
@@ -31,4 +30,5 @@ Passwords, keystore, gas wallet, CLI, and Lab walkthrough:
 Self-host the mailbox:
 [`knot-collector` README](https://github.com/Nocturne-Standards/knot/blob/main/crates/knot-collector/README.md).
 
-Contract IDs: [Deployments](/v1/deployments/).
+Contract IDs: set the ids of your own deployment in `KNOT_REGISTRY_ID` and `KNOT_PROPOSALS_ID`
+(see the [`knot-tool` README](https://github.com/Nocturne-Standards/knot/blob/main/crates/knot-tool/README.md)).

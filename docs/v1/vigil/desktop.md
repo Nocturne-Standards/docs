@@ -1,6 +1,6 @@
 # Desktop
 
-The Vigil desktop app is how you use a vault day to day. It runs on your own computer, holds one member key of your signing group, signs and sends its own transactions, and talks to Dusk testnet only. Get the installer from the [Vigil releases page](https://github.com/Nocturne-Standards/vigil/releases): a `.dmg` on macOS, a `.deb` on Linux. It is not notarized. To install it and make a first send, see [Quickstart](./quickstart). For what each page does, see the guides below.
+The Vigil desktop app is how you use a vault day to day. It runs on your own computer, holds one member key of your signing group, signs and sends its own transactions, and talks to Dusk testnet only. Get the installer from the Vigil releases page (not public yet): a `.dmg` on macOS, a `.deb` on Linux. It is not notarized. To install it and make a first send, see [Quickstart](./quickstart). For what each page does, see the guides below.
 
 **Status:** testnet only, not audited.
 
@@ -72,7 +72,7 @@ Vigil runs on macOS and Linux. There is no Windows build. In the paths below, `~
 | `index.json` | In the Vigil folder | An empty placeholder. It holds no vault. |
 | The fee wallet folder | See [Where the fee wallet is kept](#where-the-fee-wallet-is-kept) | The built-in fee wallet's key store. |
 | The config file | `~/.config/vigil/config.toml` | Your node choice and which Vigil folder is in use. Set `VIGIL_CONFIG` to an absolute path to use another file. |
-| App local storage | macOS: `~/Library/WebKit/org.aichbindas.vigil`. Linux: `~/.local/share/org.aichbindas.vigil` | Display and timing choices: time zone, time format, density, gas limits, how long the folder password is held, and the idle lock. |
+| App local storage | macOS: the app's folder under `~/Library/WebKit/`. Linux: the app's folder under `~/.local/share/` | Display and timing choices: time zone, time format, density, gas limits, how long the folder password is held, and the idle lock. |
 | The cancel key file | Where you saved it | Not in any of the folders above. Vigil refuses to save it inside the Vigil folder or the fee wallet folder. |
 
 Back up the Vigil folder, and keep the 24 words of each key. Without `factors.dat` the folder cannot sign.
