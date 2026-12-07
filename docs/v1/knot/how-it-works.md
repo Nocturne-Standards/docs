@@ -68,8 +68,8 @@ A proposal blob is the fields plus any partial signatures. You can move that fil
 | `knot-encoding` | Apache-2.0 | No | No |
 | `knot-registry` / `knot-registry-data` | Apache-2.0 | No | No |
 | `knot-proposals` / `knot-proposals-data` | Apache-2.0 | No | No |
-| `knot-warden` / `knot-warden-encoding` | Apache-2.0 | No | No. They build only next to an Atlas checkout |
+| `knot-warden` / `knot-warden-encoding` | Apache-2.0 | No | No. Only their host tests need an Atlas checkout |
 | `knot-tool` (the Lab) | Apache-2.0 | Yes, on your machine | Yes, through `rusk-wallet`, which pays gas |
 | `knot-collector` | AGPL-3.0-only | No | No |
 
-Contract ids: [Deployments](/v1/deployments/). Method tables: [Reference](./reference).
+Method tables: [Reference](./reference).

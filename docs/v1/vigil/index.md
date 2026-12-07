@@ -39,7 +39,7 @@ Your signing group approves a send on its own computers. A send that fits your s
 
 ## Try it
 
-The app is a downloadable testnet app for macOS and Linux. Get it from the [Vigil releases page](https://github.com/Nocturne-Standards/vigil/releases). Follow the [Quickstart](./quickstart) to install it and open a vault on testnet.
+The app is a downloadable testnet app for macOS and Linux. Get it from the Vigil releases page, which is not public yet. Follow the [Quickstart](./quickstart) to install it and open a vault on testnet.
 
 ## Next
 

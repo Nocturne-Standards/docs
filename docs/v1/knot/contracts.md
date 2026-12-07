@@ -6,7 +6,7 @@ You are about to call Knot from your own contract or tool. Call the API.
 The book is storage, and it only accepts the API that Atlas resolves for that
 service name.
 
-Live ids: [Deployments](/v1/deployments/). Versions and redeploys:
+Versions and redeploys:
 [versioning.md](https://github.com/Nocturne-Standards/knot/blob/main/docs/versioning.md).
 
 ```mermaid

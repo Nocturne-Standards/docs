@@ -2,7 +2,7 @@
 
 Knot's checks are on chain, but a few keys can still change how those checks are set up. This page lists them, what each can change, and how long a change waits. If you plan to rely on a Knot group, read it first.
 
-**Status:** testnet only, not audited yet. Delay lengths on testnet are lab values. Read the current numbers from the contracts. Contract ids are on [Deployments](/v1/deployments/).
+**Status:** testnet only, not audited yet. Delay lengths on testnet are lab values. Read the current numbers from the contracts.
 
 ## The short version
 
@@ -19,8 +19,8 @@ Knot's checks are on chain, but a few keys can still change how those checks are
 | **A group's members** (a quorum of them) | The group's members and threshold (`change_account`). The group's delay (`set_timelock`). Cancel a waiting change (`cancel_pending`). Approve or cancel a proposal | The group's own `timelock_blocks`, default 0. At 0 a change applies in the same call. Changing the delay itself waits the current delay, so a group can't shorten its own wait instantly |
 | **Anyone** | Create a group. Apply a waiting change after its time (`execute_pending`, `execute`). Finalize a proposal that has enough approvals. Prune old proposals | None. They can't change anything a quorum hasn't signed |
 | **The deployer key** (owner of the Registry and Proposals contracts) | Registry: point it at its book, once. Proposals: point at its book; point at a registry (this bumps the epoch and clears the bound group); bind the one group Proposals works for (this retires every open or queued proposal of the old binding); set the proposal time limit; set the tombstone flag | None. These are direct calls by that key |
-| **The Atlas guardian** | Which contract Atlas names for `knot-registry` and `knot-proposals`. The books accept writes only from the named contract, so the guardian decides who can write the groups and proposals. Also who the next guardian is, and Atlas's own delay | A service name changes in the call. When Warden is the guardian, Warden's `delay_blocks` applies first. Replacing the guardian waits Atlas's `timelock_blocks`, then the incoming guardian calls `accept_guardian` |
-| **The Warden scheduler** | Schedule a service change. Change Warden's delay or scheduler. Start a guardian or timelock change on Atlas | `delay_blocks` for service changes, for Warden's own settings, and before a guardian change. Then Atlas's `timelock_blocks` for guardian and timelock changes |
+| **The Atlas guardian** | Which contract Atlas names for `knot-registry` and `knot-proposals`. The books accept writes only from the named contract, so the guardian decides who can write the groups and proposals. Also who the next guardian is, and Atlas's own delay | A service name changes in the call. When Warden is the guardian, Warden's `delay_blocks` applies first. A name is removed by setting it to the all-zero id. Replacing the guardian waits Atlas's `timelock_blocks`, then the incoming guardian calls `accept_guardian`. The first guardian also has to accept |
+| **The Warden scheduler** | Schedule a service change. Change Warden's delay or scheduler. Start a guardian or timelock change on Atlas | `delay_blocks` for service changes, for Warden's own settings, and before a guardian change. Then Atlas's `timelock_blocks` for guardian and timelock changes. The scheduler also makes the warden accept the first guardian slot |
 | **The bound group, through Proposals** | Call any contract that checks `abi::caller()` for Proposals. Not Proposals itself, and not its book | The group's `timelock_blocks` |
 | **A collector operator, or the Lab** | Nothing on chain. They hold no keys (the Lab holds only the local user's keys) and send nothing the members haven't signed | |
 
@@ -36,7 +36,6 @@ Warden is the piece that puts a wait on this. When Warden is the guardian, a ser
 
 - On the Knot testnet deployment, Atlas's guardian is a Warden contract. That Warden waits **30 blocks** before a service change applies. These delays are lab values.
 - The person who starts a change is one ordinary key, not a group. `knot-proposals` on that Atlas resolves to the current proposals logic. That logic has no group bound yet, so a group cannot start a service change.
-- Contract ids, including the current Warden, live in [Deployments](/v1/deployments/).
 
 ## The three delays
 

@@ -12,7 +12,7 @@ This page takes you from the installer to a first send on Dusk testnet, and show
 
 ## 1. Install the app
 
-Download the installer for your system from the Vigil releases page, [github.com/Nocturne-Standards/vigil/releases](https://github.com/Nocturne-Standards/vigil/releases): a `.dmg` on macOS, a `.deb` on Linux. It is not notarized. On macOS the system blocks the first open: Control-click the app, choose Open, then Open again.
+Download the installer for your system from the Vigil releases page (not public yet): a `.dmg` on macOS, a `.deb` on Linux. It is not notarized. On macOS the system blocks the first open: Control-click the app, choose Open, then Open again.
 
 The app signs and sends its own transactions. You need no other wallet program.
 

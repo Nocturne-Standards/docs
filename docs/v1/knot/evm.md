@@ -1,6 +1,6 @@
 # Knot on DuskEVM
 
-**Status:** deployed on DuskEVM testnet, testnet only, not audited yet. The address is on [Deployments](/v1/deployments/) (`knot-evm-root`).
+**Status:** deployed on DuskEVM testnet, testnet only, not audited yet.
 
 A group on Dusk can also be checked from a Solidity contract on DuskEVM. The EVM contract, `KnotEvmRoot`, keeps a short fingerprint of each group: who the members are, the threshold, and a counter that goes up every time the group changes. It holds no keys and no funds. Your EVM contract asks it one question: did enough current members of this group sign this action?
 

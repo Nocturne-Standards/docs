@@ -20,7 +20,7 @@ Each member signs on their own machine. The Lab helps them sign, but it doesn't 
 
 ## Five things to know before you rely on it
 
-1. **You deploy your own copy.** There is no shared Knot that anyone can sign up to. You deploy the Registry and Proposals contracts for your project, fix your Atlas id when you build them, and pick your own groups. Our own products run on our own deployment. Its live ids are on [Deployments](/v1/deployments/).
+1. **You deploy your own copy.** There is no shared Knot that anyone can sign up to. You deploy the Registry and Proposals contracts for your project, fix your Atlas id when you build them, and pick your own groups. Our own products run on our own deployment.
 2. **Who holds the keys.** A group's members control that group. The deployer key sets up the contracts. The Atlas guardian decides which contract may write the groups, which makes it the most powerful role. [Who can change what](./who-can-change-what) lists each key and the delay that applies.
 3. **It needs Atlas.** The two books accept writes only from the contract that Atlas names for them, and the Atlas id is fixed when a book is built. A missing `ATLAS_PIN_HEX` fails that build. So a Knot deployment includes an Atlas. Checking a quorum (`verify_quorum`) doesn't call Atlas, but the group data it reads can only have been written through that Atlas check.
 4. **Proposals work for one group per deployment.** The deployer picks which group; a proposal for any other group is rejected. Checking a quorum from your own contract works for any group.
@@ -53,4 +53,4 @@ Each member signs on their own machine. The Lab helps them sign, but it doesn't 
 
 Vigil uses Knot for each vault's signing group. Vigil's own approvals between devices travel through Vigil's own collector, not this one. See [Vigil approvals](/v1/vigil/app/approvals).
 
-Source: [GitHub, Nocturne-Standards/knot](https://github.com/Nocturne-Standards/knot). Contract ids: [Deployments](/v1/deployments/). Most of Knot is Apache-2.0. The collector is AGPL-3.0-only.
+Source: [GitHub, Nocturne-Standards/knot](https://github.com/Nocturne-Standards/knot). Most of Knot is Apache-2.0. The collector is AGPL-3.0-only.
